@@ -1,0 +1,488 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Radiant Kid | Your Magical Learning World</title>
+    <meta name="description" content="Radiant Kid is a friendly learning and everyday-skills companion for children.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/static/style.css?v=103">
+
+    <!-- Wellknown discovery styles -->
+    <style>
+        .wellknown-section {
+            margin-top: 22px;
+            text-align: left;
+        }
+
+        .wellknown-section form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .wellknown-section input {
+            width: 100%;
+            padding: 13px 15px;
+            border: 1px solid #e8c5d8;
+            border-radius: 14px;
+            font-family: inherit;
+            font-size: 15px;
+            box-sizing: border-box;
+        }
+
+        .wellknown-section input:focus {
+            outline: 2px solid #e8a8cb;
+            outline-offset: 2px;
+        }
+
+        .wellknown-section button:disabled {
+            opacity: 0.65;
+            cursor: wait;
+        }
+
+        #wellknown-status {
+            margin-top: 14px;
+            font-size: 14px;
+            color: #80516d;
+        }
+
+        .wellknown-result-card {
+            background: #fff7fb;
+            border: 1px solid #efd4e3;
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        .wellknown-result-card h4 {
+            margin: 0 0 8px;
+            color: #844c70;
+        }
+
+        .wellknown-result-card p {
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .wellknown-result-card .wellknown-metadata {
+            font-size: 12px;
+            color: #80516d;
+        }
+
+        .wellknown-result-card small {
+            display: block;
+            color: #8d7885;
+            margin-top: 8px;
+        }
+
+        .wellknown-result-card a {
+            display: inline-block;
+            margin-top: 10px;
+            color: #a44f83;
+            font-weight: 800;
+        }
+
+        .wellknown-safety-notice {
+            background: #fff1f7;
+            border: 1px solid #edc8dc;
+            border-radius: 14px;
+            padding: 13px;
+            margin-top: 18px;
+        }
+
+        .wellknown-safety-notice strong {
+            color: #874b70;
+        }
+
+        .wellknown-safety-notice p {
+            font-size: 13px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Decorative background -->
+    <div class="background-sparkles" aria-hidden="true">
+        <span>✦</span>
+        <span>✨</span>
+        <span>✧</span>
+        <span>⭐</span>
+        <span>✦</span>
+        <span>✨</span>
+        <span>✧</span>
+        <span>⭐</span>
+    </div>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <a href="#" class="brand">
+            <span class="brand-icon">🌸</span>
+            <span>
+                <strong>Radiant Kid</strong>
+                <small>My Little Learning World</small>
+            </span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="#activities">Activities</a>
+            <a href="#my-routine">My Routine</a>
+            <a href="#kids-captain">Kids Chief</a>
+        </nav>
+
+        <button class="caregiver-nav-button" onclick="showCaregiver()">
+            💗 Grown-up Area
+        </button>
+    </header>
+
+    <main>
+
+        <!-- Welcome Hero -->
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <span class="eyebrow">
+                    ✨ A LITTLE WORLD FULL OF POSSIBILITIES ✨
+                </span>
+
+                <h1>Hello, <span>Captain!</span></h1>
+
+                <p class="hero-description">
+                    Welcome to your magical learning world!
+                    Here, you can explore, learn, share your feelings
+                    and discover something wonderful every day.
+                </p>
+
+                <button class="start-button" onclick="startJourney()">
+                    <span class="start-icon">🚀</span>
+                    <span>LET'S START, CAPTAIN!</span>
+                    <span class="button-arrow">→</span>
+                </button>
+
+                <p class="hero-note">
+                    🌷 Your own pace. Your own little adventure.
+                </p>
+            </div>
+
+            <div class="hero-art" aria-hidden="true">
+                <div class="rainbow">🌈</div>
+                <div class="hero-star hero-star-one">⭐</div>
+                <div class="hero-star hero-star-two">✨</div>
+                <div class="hero-star hero-star-three">💗</div>
+                <div class="hero-moon">🌙</div>
+                <div class="hero-orbit">
+                    <div class="hero-mascot">🧸</div>
+                </div>
+                <div class="hero-cloud cloud-one">☁️</div>
+                <div class="hero-cloud cloud-two">☁️</div>
+            </div>
+        </section>
+
+        <!-- Kids Chief Voice Interface -->
+        <section class="captain-section" id="kids-captain">
+            <div class="captain-avatar-area">
+                <div class="avatar-glow"></div>
+                <div class="captain-avatar">🌟</div>
+                <span class="avatar-sparkle sparkle-one">✦</span>
+                <span class="avatar-sparkle sparkle-two">✨</span>
+                <span class="avatar-sparkle sparkle-three">💗</span>
+            </div>
+
+            <div class="captain-content">
+                <span class="section-tag">YOUR FRIENDLY VOICE COMPANION</span>
+
+                <h2>Meet Kids Chief!</h2>
+
+                <p class="captain-intro">
+                    Hello, Captain! I'm your friendly learning
+                    companion. You can talk to me, listen to me,
+                    or choose a picture to begin.
+                </p>
+
+                <div class="captain-message-box">
+                    <span class="message-icon">💬</span>
+                    <p id="captain-message" aria-live="polite">
+                        Hello, Captain! I'm so happy you're here!
+                    </p>
+                </div>
+
+                <div class="voice-controls">
+                    <button class="voice-button listen-button" onclick="speakCaptain()">
+                        🔊 Listen to Captain
+                    </button>
+
+                    <button class="voice-button microphone-button" onclick="listenToCaptain()">
+                        🎤 Talk to Captain
+                    </button>
+
+                    <button class="voice-button stop-button" onclick="stopCaptain()">
+                        ⏹ Stop
+                    </button>
+                </div>
+
+                <p id="voice-status" class="voice-status" aria-live="polite">
+                    💗 I'm here whenever you're ready!
+                </p>
+            </div>
+        </section>
+
+        <!-- Daily Progress -->
+        <section class="progress-section">
+            <div class="progress-heading">
+                <div>
+                    <span class="section-tag">YOUR LITTLE ACHIEVEMENTS</span>
+                    <h2>Look What You've Done! 🌟</h2>
+                </div>
+                <div class="progress-emoji">🏆</div>
+            </div>
+
+            <div class="progress-card">
+                <div class="progress-info">
+                    <span>My Activity Journey</span>
+                    <strong id="progress-text">0 of 4 activities completed</strong>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+
+                <p class="progress-encouragement">
+                    Every little step is something to celebrate! 💗
+                </p>
+            </div>
+        </section>
+
+        <!-- Activities -->
+        <section class="activities-section" id="activities">
+            <div class="section-heading">
+                <span class="section-tag">LET'S EXPLORE TOGETHER</span>
+                <h2>What Would You Like To Do, Captain?</h2>
+                <p>Choose a picture. We'll take it one step at a time.</p>
+            </div>
+
+            <div class="activity-grid">
+                <button class="activity-card stepwise-card" onclick="openActivity('stepwise')">
+                    <span class="activity-icon">🪥</span>
+                    <span class="activity-name">StepWise</span>
+                    <span class="activity-description">
+                        Learn everyday activities one little step at a time.
+                    </span>
+                    <span class="activity-action">Let's try! →</span>
+                </button>
+
+                <button class="activity-card feelings-card" onclick="openActivity('feelings')">
+                    <span class="activity-icon">😊</span>
+                    <span class="activity-name">FeelingsBridge</span>
+                    <span class="activity-description">
+                        Discover feelings and share what is on your mind.
+                    </span>
+                    <span class="activity-action">Let's explore! →</span>
+                </button>
+
+                <button class="activity-card routine-card" id="my-routine" onclick="openActivity('routine')">
+                    <span class="activity-icon">🌈</span>
+                    <span class="activity-name">MyRoutine</span>
+                    <span class="activity-description">
+                        Build a friendly routine for your day.
+                    </span>
+                    <span class="activity-action">Let's begin! →</span>
+                </button>
+
+                <button class="activity-card learning-card" onclick="openActivity('learning')">
+                    <span class="activity-icon">📚</span>
+                    <span class="activity-name">LearnMyWay</span>
+                    <span class="activity-description">
+                        Explore simple learning activities and ideas.
+                    </span>
+                    <span class="activity-action">Let's learn! →</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Encouragement -->
+        <section class="encouragement-section">
+            <div class="encouragement-icon">🦋</div>
+            <div>
+                <h2>You Are Wonderful, Captain!</h2>
+                <p>
+                    You don't have to hurry. You can take a break,
+                    try again, or ask for help whenever you need it.
+                </p>
+            </div>
+            <div class="encouragement-heart">💗</div>
+        </section>
+
+        <!-- Caregiver Area -->
+        <section class="caregiver-section" id="caregiver">
+            <div class="caregiver-icon">👨‍👩‍👧</div>
+
+            <div class="caregiver-content">
+                <span class="section-tag">A SPACE FOR FAMILIES</span>
+                <h2>Grown-ups, You're Welcome Here!</h2>
+
+                <p>
+                    Explore activity ideas and ways to support
+                    your child's everyday learning journey.
+                </p>
+
+                <button class="caregiver-button" onclick="showCaregiver()">
+                    Open Grown-up Area →
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Activity Modal -->
+    <div class="modal-overlay"
+         id="activity-modal"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="modal-title"
+         hidden>
+
+        <div class="activity-modal">
+            <button class="modal-close" onclick="closeActivity()" aria-label="Close activity">
+                ✕
+            </button>
+
+            <span class="modal-icon" id="modal-icon">⭐</span>
+            <h2 id="modal-title">Let's Begin, Captain!</h2>
+
+            <p id="modal-description">We can do this together.</p>
+
+            <div class="step-counter" id="step-counter">Ready to begin</div>
+
+            <div class="step-card">
+                <span class="step-picture" id="step-picture">🌟</span>
+                <p id="step-text">Your first step will appear here.</p>
+            </div>
+
+            <div class="modal-controls">
+                <button class="modal-button secondary-button"
+                        onclick="previousStep()"
+                        id="previous-button"
+                        disabled>
+                    ← Back
+                </button>
+
+                <button class="modal-button listen-step-button" onclick="speakCurrentStep()">
+                    🔊 Listen
+                </button>
+
+                <button class="modal-button primary-button"
+                        onclick="nextStep()"
+                        id="next-button">
+                    Let's go! →
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Caregiver Modal -->
+    <div class="modal-overlay"
+         id="caregiver-modal"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="caregiver-title"
+         hidden>
+
+        <div class="activity-modal caregiver-modal-content">
+            <button class="modal-close" onclick="closeCaregiver()" aria-label="Close caregiver area">
+                ✕
+            </button>
+
+            <span class="modal-icon">💗</span>
+            <h2 id="caregiver-title">Welcome, Grown-ups!</h2>
+
+            <p>
+                This area is designed to help caregivers support
+                children's learning and everyday activities.
+            </p>
+
+            <div class="caregiver-summary">
+                <h3>Activity progress</h3>
+
+                <p id="caregiver-progress">0 of 4 activities completed.</p>
+
+                <p>
+                    Radiant Kid is a supportive learning prototype.
+                    It does not diagnose conditions or replace
+                    professional guidance.
+                </p>
+            </div>
+
+            <!-- WELLKNOWN DISCOVERY -->
+            <div class="caregiver-summary wellknown-section">
+                <h3>🌐 AI Tool Discovery</h3>
+
+                <p>
+                    Discover external AI agents and tools that may
+                    support accessible learning and communication.
+                </p>
+
+                <form id="wellknown-form" onsubmit="searchWellknown(event)">
+                    <label for="wellknown-query">
+                        What capability are you looking for?
+                    </label>
+
+                    <input
+                        type="text"
+                        id="wellknown-query"
+                        minlength="3"
+                        maxlength="250"
+                        placeholder="Example: educational tools"
+                        required
+                    >
+
+                    <button
+                        type="submit"
+                        class="modal-button primary-button"
+                        id="wellknown-search-button">
+                        🔎 Discover AI Tools
+                    </button>
+                </form>
+
+                <p id="wellknown-status" aria-live="polite">
+                    Connected to Wellknown discovery.
+                </p>
+
+                <div id="wellknown-results" aria-live="polite"></div>
+
+                <div class="wellknown-safety-notice">
+                    <strong>🛡 Caregiver approval required</strong>
+                    <p>
+                        Discovered tools are external services.
+                        They are not automatically executed or approved
+                        for children. Caregivers must review their
+                        suitability before use.
+                    </p>
+                </div>
+            </div>
+
+            <button class="modal-button primary-button" onclick="closeCaregiver()">
+                Close
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-brand">🌸 Radiant Kid</div>
+        <p>Little steps. Big possibilities. Always your own pace.</p>
+        <p class="footer-small">Made with 💗 for every little learner.</p>
+    </footer>
+
+    <script src="/static/app.js?v=103"></script>
+
+</body>
+</html>
